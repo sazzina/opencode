@@ -520,6 +520,7 @@ const desktopRs = gitLsFiles(root, "apps/desktop/src/*.rs");
       const keep =
         isScript(name) ||
         name === "plugin.toml" ||
+        name.endsWith(".wgsl") ||
         under("locales", ".json") ||
         under("locales/fill", ".json") ||
         under("icons", ".svg");
