@@ -26,6 +26,8 @@ Use **Ctrl+Alt+M** or the Constellation title bar button to switch between the m
 
 ## Views
 
+Choose **Auto-arrange** beside the zoom controls to restore the automatic layout and fit it on screen. In **Clusters** this arranges the current level. In **Tree** it arranges the current subtree, including collapsed descendants. Pinned positions, parent links and the other view’s layout are preserved. **Fit map** changes only the camera.
+
 **Clusters** shows nested groups without connecting lines. **Layers** selects one to four generations. **Auto** shows three at normal zoom and adjusts with the camera. Small stars stay clickable when their labels do not fit. Zoom toward a conversation to enter its branch and zoom out to return. Each branch has its own coordinate system, so you can explore deeper than four generations. Drag empty space to pan, drag a cluster to move it, or pin it in the inspector.
 
 **Tree** shows the same relationships vertically or horizontally. Each project has a separate tree. Larger branches carry more parallel traces. Hover a conversation to follow its path. Drag **Detail** to trace the branches in or out, or choose **Expand** and **Collapse** in the inspector. Tree detail and cluster layers are independent.
