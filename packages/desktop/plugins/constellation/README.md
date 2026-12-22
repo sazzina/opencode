@@ -24,7 +24,9 @@ The launcher sets `RUNE_DIRS_ROOT` to `target/constellation-preview` or `target/
 
 ## Conversations
 
-In a conversation, the floating **Constellation** minimap marks your session in gold. Hover over another session’s dot to see its title, then click to switch to it. Click the title bar or empty space in the minimap to open the full map. Drag anywhere on the card to move it. Use the switch to the left of the Constellation title bar icon to hide or show the minimap. The app remembers its position and visibility.
+Click the floating **Constellation** minimap’s title, its gold dot or empty space to open the full map. A gold **You are here** label marks the conversation you came from in both **Clusters** and **Tree**. The map reveals it if it was offscreen or inside a collapsed branch. Inspecting another conversation leaves the marker on your original chat.
+
+Hover over another session’s dot to see its title, then click to switch to it. Drag anywhere on the card to move it. Use the switch to the left of the Constellation title bar icon to hide or show the minimap. The app remembers its position and visibility.
 
 The blue diamond marks the **parent**. Click the diamond or the parent’s name to open it. Root conversations show the project name instead. Scroll over the minimap to zoom from 55% to 150%. Zooming out reveals up to three levels of ancestry without changing the full map’s zoom.
 
