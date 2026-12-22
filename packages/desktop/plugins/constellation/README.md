@@ -12,6 +12,10 @@ Omit `--live` to see 20 OpenCode fixture conversations in six projects in a sepa
 
 ## Conversations
 
+In a conversation, the floating **Constellation** minimap marks your session in gold. Hover over another session’s dot to see its title, then click to switch to it. Click the title bar or empty space in the minimap to open the full map. Drag anywhere on the card to move it. Use the switch to the left of the Constellation title bar icon to hide or show the minimap. The app remembers its position and visibility.
+
+The blue diamond marks the **parent**. Click the diamond or the parent’s name to open it. Root conversations show the project name instead. Scroll over the minimap to zoom from 55% to 150%. Zooming out reveals up to three levels of ancestry without changing the full map’s zoom.
+
 Use **Ctrl+Alt+M** or the Constellation title bar button to switch between the map and OpenCode. In **OpenCode sessions**, the first layer shows projects with unarchived conversations. Click a project to see its conversations. Each independent conversation starts its own branch. Worktrees that share an OpenCode project ID stay together. If no project ID is available, the working directory identifies the group. The map reads the active server’s unarchived session list when you open it or choose **Refresh sessions**. If that read fails, the map shows the sessions already known to the desktop and flags that some branches may be missing.
 
 - **Click** a conversation on the map, in search results or in the inspector to go straight to that session. The map matches the server and session IDs together.
@@ -25,6 +29,8 @@ Use **Ctrl+Alt+M** or the Constellation title bar button to switch between the m
 **Clusters** shows nested groups without connecting lines. **Layers** selects one to four generations. **Auto** shows three at normal zoom and adjusts with the camera. Small stars stay clickable when their labels do not fit. Zoom toward a conversation to enter its branch and zoom out to return. Each branch has its own coordinate system, so you can explore deeper than four generations. Drag empty space to pan, drag a cluster to move it, or pin it in the inspector.
 
 **Tree** shows the same relationships vertically or horizontally. Each project has a separate tree. Larger branches carry more parallel traces. Hover a conversation to follow its path. Drag **Detail** to trace the branches in or out, or choose **Expand** and **Collapse** in the inspector. Tree detail and cluster layers are independent.
+
+While the live map is open, a successful subagent call sends a blue-white stream from parent to child. A child report entering the parent’s inbox sends a gold stream back. **Clusters** shows sparkling dust and **Tree** briefly adds a curved bridge with pulses. Both conversations must be visible. Reduced motion shows a temporary static indicator. Busy sessions, forks and local map links alone never trigger these effects.
 
 The workspace chooser also retains the two original topic demos, **Sample conversations** and **Robotics sample**. Their fictional categories and reference links are separate from the OpenCode session map.
 
