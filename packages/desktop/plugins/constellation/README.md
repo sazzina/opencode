@@ -1,14 +1,26 @@
 # Constellation
 
-Constellation maps AI conversations in the native OpenCode desktop. Start the preview from the repository root with your existing local OpenCode service running.
+Constellation maps OpenCode Desktop conversations by project and branch. In **0.6.0**, you can preview what a chat receives, control each direction of a cross-project link and review decisions before sharing them. **AI context starts off.** Connecting chats never copies their transcripts or starts a reply.
+
+For an existing Desktop installation, follow the [standalone install guide](https://github.com/sazzina/opencode-constellation#install). The [v0.2.0 release](https://github.com/sazzina/opencode-constellation/releases/tag/v0.2.0) has basic note sharing. Use the 0.6.0 source for previews, directional permissions and decision review.
+
+## Run the preview
+
+From `packages/desktop`, choose one command:
 
 ```sh
-packages/desktop/scripts/constellation.sh --live --size 1440x900
+# Offline fixture
+scripts/constellation.sh --size 1440x900
+
+# Existing local OpenCode service
+scripts/constellation.sh --live --size 1440x900
 ```
 
-The launcher uses Node.js to look up the loopback address registered by OpenCode. The desktop handles authentication. The preview has its own window and layout settings under `packages/desktop/target/constellation-live`. Chats in **OpenCode sessions** belong to your running OpenCode service.
+The **offline fixture** has 20 conversations in six projects. Open a star or tag to read its fixture transcript. Try **AI context** and add a decision manually. Sample settings are separate and no context goes to a model.
 
-Omit `--live` to see 20 OpenCode fixture conversations in six projects in a separate offline window. The offline starter map arranges them into example branches that you can edit. Click a star or tag to open the corresponding fixture transcript. Use `CONSTELLATION_PREVIEW_DIR` to override the launcher’s data directory.
+The **live preview** uses Node.js to find the loopback address registered by OpenCode. Desktop handles authentication. **OpenCode sessions** shows real chats from that service. Creating a child or sending a prompt affects the live server.
+
+The launcher sets `RUNE_DIRS_ROOT` to `target/constellation-preview` or `target/constellation-live`. Override it with `CONSTELLATION_PREVIEW_DIR`. The launcher loads the GUI with `--plugin-dir`; it does not install `server.js` or change the running service’s data directory. See [Server integration](#server-integration) to enable context for model requests.
 
 ## Conversations
 
@@ -36,25 +48,60 @@ Map edits never send prompts, share history or trigger replies. When AI context 
 
 ## AI context
 
-Right-click a project or conversation, choose **AI context**, then **Save all**. Changes across tabs stay in the draft until saved. The scope applies to the whole project. **Off** is the installation default. **Project** lets the model see the project and current chat, their notes, and nearby chat titles, run status and notes. **Linked** adds the directions allowed under **Links** when both projects choose Linked. **Hide this chat from AI context** excludes a conversation in both directions and stops the ancestor path there.
+Right-click a local project or conversation and choose **AI context**. Changes across **Settings**, **Preview**, **Links** and **Decisions** stay in a draft until you choose **Save all**. **Cancel** discards the draft.
 
-Use the project note for a shared goal and a chat note for findings. Each holds up to 600 characters. Clear the field and save to delete a note. The offline sample uses separate files and never sends context to a model.
+### Settings and preview
 
-- **Settings → Default for new projects**: choose Off or Project once. Projects already on the map keep their settings when you change the default. Unlisted projects use the default, including projects first seen after a restore. New chats inherit their project’s mode.
-- **Preview**: check what the chat receives automatically, what is available on request and who can read its full note. Rings mark the selected chat in gold, nearby chats in green, connected sources in blue, decision sources in purple and excluded chats in gray. Refresh sessions if the index is incomplete.
-- **Links**: new connections start as map references. Set **Receive** and **Send** independently: **None**, **Title** (includes project name and run status), or **+ Note** (includes full chat note access). Receiving only means “Depends on”; enabling both means “Collaborates”. Access stays one hop deep. The other project’s note stays private. Selecting None clears permission for individual decisions in that direction. Existing 0.2 links between Linked projects retain their previous two-way note access. Re-enabling Linked restores saved permissions; removing and recreating a connection starts fresh.
+| Project mode | What the model can use |
+| --- | --- |
+| **Off** (default) | Nothing from the map. Saved notes and decisions stay local. |
+| **Project** | The project and current chat, their notes, nearby chat titles, run status and notes, plus approved decisions for this chat. |
+| **Linked** | Project context plus the information you allow on each direct cross-project connection. Both projects must choose **Linked**. |
 
-### Decisions
+Nearby chats are ancestors, direct children and siblings with a common conversation parent. Independent root chats can still share a project note and decisions addressed to the whole project. **Hide this chat from AI context** excludes the chat in both directions and stops the ancestor path there.
 
-During an enabled conversation the model can use `constellation_propose` to suggest a durable decision. The tool saves a local draft in `proposals/`; the call arguments can appear in the originating chat. This uses the current model run and can add a tool step. It never scans old transcripts, publishes a decision, sends a prompt or wakes another chat. Disable suggestions per project in **Settings**. Up to 128 suggestions can await review.
+In **Settings**, add a project goal or a chat finding (up to 600 characters per note). Clear a note and save to remove it. **Default for new projects** accepts **Off** or **Project**. Existing projects on the map keep their modes. Unlisted projects use the default, and new chats inherit their project’s mode.
 
-Open **Decisions** in the source chat or project. Review and edit a suggestion or add a decision from a chat. Choose a stable topic, value, optional reason, audience (nearby chats or whole project), and a 30, 90 or 180 day review interval. Choose **Approve in draft → Save all**. The source title and reason are shareable. To publish to a direct connection, enable at least Title for sending and select each decision in Links. Replacements require a new selection. Pin important decisions, confirm a review, retire outdated decisions or replace them while retaining history.
+Before saving, open **Preview** on a chat. **Receives** separates automatic entries from details the model can look up. **Note readers** lists everyone who can access the full note. Use **Refresh sessions** if the list is incomplete. Map rings mark the selected chat in gold, nearby chats in green, linked sources in blue, decision sources in purple and excluded chats in gray.
 
-Different values under the same topic (ignoring case and repeated spaces in the topic) trigger a potential conflict. This compares structured decisions, not free-form notes or messages. Overdue and conflicting values are withheld from automatic context. They remain available through a flagged lookup for review. The project inspector compares branches together; each model request compares only decisions that chat may receive.
+### Cross-project links
 
-The OpenCode V2 server must load `server.js` from the plugin directory alongside the Desktop installation. A GUI-only preview with `--plugin-dir` does not register the server hook. The server reads the stable local Desktop profile (`RUNE_DIRS_ROOT` for isolated runs). Remote maps are unsupported. The hook uses the requesting session, even when the map is closed. It includes up to three ancestors, children, siblings with a common conversation parent, direct connections and decisions per group. A read-only `constellation_context` lookup returns full allowed notes, decisions and additional entries eight at a time.
+Drag the blue circle on a chat’s tag to a chat in another project. **New connections are map references only.** Open **AI context → Links** on either chat to set **Receive** and **Send** independently. The project view lists links; edit them from a chat.
 
-The server reads `native-v3.json`, `context-v1.json` and session metadata. It never retrieves other transcripts. The model provider receives the shared context. The lookup stores a receipt and expands it for the next request only. Turning off sharing stops future injection; it cannot recall earlier requests or remove text already quoted in replies.
+| Permission | What crosses the link in that direction |
+| --- | --- |
+| **None** | Nothing. Choosing this also clears any decisions selected for this direction. |
+| **Title** | Chat title, project name and run status. You can select individual decisions separately. |
+| **+ Note** | Everything in **Title**, plus access to the full chat note. |
+
+For example, if a viewer depends on a simulation, open **Links** in the viewer chat. Set **Receive** to **+ Note** and **Send** to **None**. The viewer can read the simulation chat’s note. The simulation gets nothing back. Access stops at the connected chat and never includes the other project’s note or branches.
+
+**Upgrading from 0.2.0:** Existing connections between two Linked projects keep two-way note access. Choose **Map reference only** to clear both directions. Switching to **Project** pauses cross-project sharing; returning to **Linked** restores saved permissions. Removing and recreating a connection starts fresh.
+
+### Shared decisions
+
+The AI can suggest a decision during an enabled chat using `constellation_propose`. Suggestions stay in a private local inbox until you review them. The tool can add a step to the current run, and its arguments may appear in the source chat. It never scans old transcripts or approves anything. To stop suggestions for a project, choose **Settings → AI suggestions → Off**.
+
+1. Open **Decisions** on the project or source chat. Choose **Review** to edit a suggestion or **Dismiss** to reject it. To write your own, choose **Add decision** on a chat.
+2. Enter a topic such as `Distance unit`, a value such as `metres` and an optional reason. Choose **Nearby chats** or **Whole project** and a review interval of 30, 90 or 180 days.
+3. Choose **Approve in draft**, check **Preview**, then **Save all**. Recipients can see the source title and look up the reason.
+4. To share just this decision and its reason with a linked viewer, open **Links** on the simulation chat. Set **Send** to **Title**, select **Share decision and reason** for that decision and choose **Save all**. The chat note stays private. Check **Preview → Receives** on the viewer.
+
+### Conflicts and review dates
+
+If two active decisions say `Distance unit: metres` and `Distance unit: feet`, **Decisions** flags both. Topic matching ignores case and extra spaces. The check covers structured decisions only. The project inspector compares all branches; a model request compares only decisions available to that chat.
+
+Conflicting or overdue values are withheld from automatic context. A permitted lookup can still return them with a warning. **Confirm** renews the review interval. **Replace** or **Retire** an outdated decision at its source; the old value stays in **History**. Replacements need a new cross-project selection. **Pin** puts important decisions first.
+
+### Server integration
+
+Install the plugin directory with both `plugin.toml` and `server.js` under `~/.config/opencode/plugins/` or `$OPENCODE_CONFIG_DIR/plugins/`. The local OpenCode V2 server reads the stable Desktop profile by default. For an isolated run, start the server and Desktop with the same `RUNE_DIRS_ROOT`. Remote servers do not support AI context.
+
+The `context` hook uses the requesting session ID even when the map is closed or another client is active. It reads session metadata, `native-v3.json` (layout and relationships) and `context-v1.json` (settings, notes and decisions). It never retrieves other transcripts. Up to 128 pending suggestions live separately in `proposals/`.
+
+The selected model provider receives the permitted context. Each request includes up to three entries per group and note excerpts of up to 125 characters. The read-only `constellation_context` tool can retrieve full allowed notes, reasons and additional entries, eight at a time. The chat stores a lookup receipt; the server supplies the details to the next model request only.
+
+To stop sharing, set **Default for new projects** and every enabled project to **Off**. Disabling the Desktop UI alone leaves the server hook active. Turning sharing off cannot retract data already sent or quoted in a reply.
 
 ## Views
 
