@@ -1,0 +1,37 @@
+# Constellation
+
+Constellation maps AI conversations in the native OpenCode desktop. Start the preview from the repository root with your existing local OpenCode service running.
+
+```sh
+packages/desktop/scripts/constellation.sh --live --size 1440x900
+```
+
+The launcher uses Node.js to look up the loopback address registered by OpenCode. The desktop handles authentication. The preview has its own window and layout settings under `packages/desktop/target/constellation-live`. Chats in **OpenCode sessions** belong to your running OpenCode service.
+
+Omit `--live` to see 20 OpenCode fixture conversations in six projects in a separate offline window. The offline starter map arranges them into example branches that you can edit. Click a star or tag to open the corresponding fixture transcript. Use `CONSTELLATION_PREVIEW_DIR` to override the launcher’s data directory.
+
+## Conversations
+
+Use **Ctrl+Alt+M** or the Constellation title bar button to switch between the map and OpenCode. In **OpenCode sessions**, the first layer shows projects with unarchived conversations. Click a project to see its conversations. Each independent conversation starts its own branch. Worktrees that share an OpenCode project ID stay together. If no project ID is available, the working directory identifies the group. The map reads the active server’s unarchived session list when you open it or choose **Refresh sessions**. If that read fails, the map shows the sessions already known to the desktop and flags that some branches may be missing.
+
+- **Click** a conversation on the map, in search results or in the inspector to go straight to that session. The map matches the server and session IDs together.
+- **Shift-click** or **right-click** to inspect a conversation. Follow the parent or any child from the inspector. **Focus** explores a branch on the map. The back arrow and **Esc** step out.
+- **New child** creates a linked conversation on the active server when you choose **Create and open**. It starts with fresh context at the parent’s location. A child can have its own children. OpenCode’s subagent tool lets a parent continue work in an existing child. When a child finishes running, OpenCode can deliver its last reply to its parent and wake the parent.
+- The plugin adds a message box to writable child pages opened from the map. **Send** starts or steers that child. **Parent** goes up one conversation. The map never sends a prompt on open. Child drafts stay in window memory while switching branches, up to eight drafts of 32,768 characters each.
+- Forks appear under the conversation they were copied from. They run independently. **Set parent on map** groups independent conversations locally within their project. It cannot change server lineage, share history or trigger replies. Choose **Remove map link** to undo it.
+
+## Views
+
+**Clusters** shows nested groups without connecting lines. **Layers** selects one to four generations. **Auto** shows three at normal zoom and adjusts with the camera. Small stars stay clickable when their labels do not fit. Zoom toward a conversation to enter its branch and zoom out to return. Each branch has its own coordinate system, so you can explore deeper than four generations. Drag empty space to pan, drag a cluster to move it, or pin it in the inspector.
+
+**Tree** shows the same relationships vertically or horizontally. Each project has a separate tree. Larger branches carry more parallel traces. Hover a conversation to follow its path. Drag **Detail** to trace the branches in or out, or choose **Expand** and **Collapse** in the inspector. Tree detail and cluster layers are independent.
+
+The workspace chooser also retains the two original topic demos, **Sample conversations** and **Robotics sample**. Their fictional categories and reference links are separate from the OpenCode session map.
+
+## Local data and rendering
+
+Each source stores its own layout in the plugin data directory. Version 3 starts a fresh layout for conversation hierarchies and leaves the earlier folder layout files intact.
+
+Up to eight visible clouds each simulate 112 particles under gravity. The sky shader draws distant stars and layers of gas, dust and light. Smaller branches use lightweight star markers. Dense clusters preview up to 16 children per parent and 64 nested stars per cloud. Focus or search to reach the others. Pause motion with the camera controls. Reduced motion completes labels immediately and disables glints, particle movement, parallax and transitions.
+
+The map uses [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P) for tag names and [Share Tech Mono](https://fonts.google.com/specimen/Share+Tech+Mono) for the rest of the interface. The desktop supplies its own fonts in editable fields and for unsupported characters. The two bundled outline sets come from the supplied TTF and Share Tech Mono, with source details in `press.js` and `tech.js`. See the [Press Start 2P license](press-OFL.txt) and [Share Tech Mono license](tech-OFL.txt).
