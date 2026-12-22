@@ -24,11 +24,31 @@ Use **Ctrl+Alt+M** or the Constellation title bar button to switch between the m
 - The plugin adds a message box to writable child pages opened from the map. **Send** starts or steers that child. **Parent** goes up one conversation. The map never sends a prompt on open. Child drafts stay in window memory while switching branches, up to eight drafts of 32,768 characters each.
 - Forks appear under the conversation they were copied from. They run independently. **Set parent on map** groups independent conversations locally within their project. It cannot change server lineage, share history or trigger replies. Choose **Remove map link** to undo it.
 
+## Organize the map
+
+In **Clusters** or **Tree**, drag the circle on the **left** of a conversation tag. The tag stays put while the dot and preview line follow the pointer. Release over empty space or press **Esc** to cancel. Click the circle to search by conversation, branch or project, even when the destination is hidden.
+
+- **Same project:** Drop an independent chat onto a gold-highlighted conversation to nest it under that branch. To remove a map parent, drop onto the project or the return area at the top. Red means the drop is blocked. Children and forks keep their original parents.
+- **Different projects:** Drop onto a conversation to connect it, or onto a project with several chats to choose one. **Clusters** shows a faint strand of mist between them. **Tree** shows a dashed blue line. Both conversations keep their parents. Inspect either end to open the other chat or choose **Remove connection**.
+- **Position and order:** Drag the tag itself to move it with your pointer. Its lines follow it. Dragging a tag never changes its parent or adds a connection. In either **Tree** orientation, drop the tag on a line between siblings to save their order in both views. Unpin a conversation before moving it.
+
+Map edits never send prompts, share history or trigger replies. When AI context is enabled, the next model request uses the saved relationships. **Undo drop** reverses the last move, reorder, link or removal.
+
+## AI context
+
+Right-click a project or conversation, choose **AI context**, then **Save**. The scope applies to the whole project. **Off** is the default. **Project** lets the model see the project and current chat, their notes, and nearby chat titles, run status and notes. **Linked** also includes directly connected chats when both projects choose Linked. **Hide this chat from AI context** excludes a conversation in both directions.
+
+Use the project note for a shared goal and a chat note for decisions or findings. Each holds up to 600 characters. Clear the field and save to delete a note. The inspector previews nearby chats. The sample uses a separate file and never sends context to a model.
+
+The OpenCode V2 server must load `server.js` from the plugin directory alongside the Desktop installation. A GUI-only preview with `--plugin-dir` does not register the server hook. The server reads the stable local Desktop profile (`RUNE_DIRS_ROOT` for isolated runs). Remote maps are unsupported. The hook uses the requesting session, even when the map is closed. It includes up to three ancestors, children, siblings with a common conversation parent, and direct connections per group. A hidden ancestor ends the path. A read-only `constellation_context` lookup returns full notes and additional entries eight at a time.
+
+The server reads `native-v3.json`, `context-v1.json` and session metadata. It never retrieves other transcripts. The model provider receives the shared context. The lookup stores a receipt and expands it for the next request only. Turning off sharing stops future injection; it cannot recall earlier requests or remove text already quoted in replies.
+
 ## Views
 
-Choose **Auto-arrange** beside the zoom controls to restore the automatic layout and fit it on screen. In **Clusters** this arranges the current level. In **Tree** it arranges the current subtree, including collapsed descendants. Pinned positions, parent links and the other view’s layout are preserved. **Fit map** changes only the camera.
+Choose **Auto-arrange** beside the zoom controls to restore the automatic layout and fit it on screen. In **Clusters** this arranges the current level and its visible stars. In **Tree** it arranges the current subtree, including collapsed descendants. Pinned positions, parent links, sibling order and the other view’s layout are preserved. **Fit map** changes only the camera.
 
-**Clusters** shows nested groups without connecting lines. **Layers** selects one to four generations. **Auto** shows three at normal zoom and adjusts with the camera. Small stars stay clickable when their labels do not fit. Zoom toward a conversation to enter its branch and zoom out to return. Each branch has its own coordinate system, so you can explore deeper than four generations. Drag empty space to pan, drag a cluster to move it, or pin it in the inspector.
+**Clusters** shows hierarchies as nested groups. **Layers** selects one to four generations. **Auto** shows three at normal zoom and adjusts with the camera. Small stars stay clickable when their labels do not fit. Zoom toward a conversation to enter its branch and zoom out to return. Each branch has its own coordinate system, so you can explore deeper than four generations. Drag empty space to pan, drag a cluster to move it, or pin it in the inspector.
 
 **Tree** shows the same relationships vertically or horizontally. Each project has a separate tree. Larger branches carry more parallel traces. Hover a conversation to follow its path. Drag **Detail** to trace the branches in or out, or choose **Expand** and **Collapse** in the inspector. Tree detail and cluster layers are independent.
 
@@ -40,6 +60,6 @@ The workspace chooser also retains the two original topic demos, **Sample conver
 
 Each source stores its own layout in the plugin data directory. Version 3 starts a fresh layout for conversation hierarchies and leaves the earlier folder layout files intact.
 
-Up to eight visible clouds each simulate 112 particles under gravity. The sky shader draws distant stars and layers of gas, dust and light. Smaller branches use lightweight star markers. Dense clusters preview up to 16 children per parent and 64 nested stars per cloud. Focus or search to reach the others. Pause motion with the camera controls. Reduced motion completes labels immediately and disables glints, particle movement, parallax and transitions.
+Projects and conversations with more descendants glow brighter and have more surrounding stars, even when deeper layers are hidden. Each visible cloud simulates 32–200 particles under gravity. The sky shader draws distant stars and layers of gas, dust and light. Smaller branches use lightweight star markers. Dense clusters preview up to 16 children per parent and 64 nested stars per cloud. Focus or search to reach the others. Pause motion with the camera controls. Reduced motion completes labels immediately and disables glints, particle movement, parallax and transitions.
 
 The map uses [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P) for tag names and [Share Tech Mono](https://fonts.google.com/specimen/Share+Tech+Mono) for the rest of the interface. The desktop supplies its own fonts in editable fields and for unsupported characters. The two bundled outline sets come from the supplied TTF and Share Tech Mono, with source details in `press.js` and `tech.js`. See the [Press Start 2P license](press-OFL.txt) and [Share Tech Mono license](tech-OFL.txt).
