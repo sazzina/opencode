@@ -2,7 +2,7 @@
 
 Constellation maps OpenCode Desktop conversations by project and branch. In **0.6.0**, you can preview what a chat receives, control each direction of a cross-project link and review decisions before sharing them. **AI context starts off.** Connecting chats never copies their transcripts or starts a reply.
 
-For an existing Desktop installation, follow the [standalone install guide](https://github.com/sazzina/opencode-constellation#install). The [v0.2.0 release](https://github.com/sazzina/opencode-constellation/releases/tag/v0.2.0) has basic note sharing. Use the 0.6.0 source for previews, directional permissions and decision review.
+For an existing Desktop installation, [download Constellation 0.6.0](https://github.com/sazzina/opencode-constellation/releases/download/v0.6.0/constellation.zip) and follow the [standalone install guide](https://github.com/sazzina/opencode-constellation/tree/v0.6.0#install). The [release page](https://github.com/sazzina/opencode-constellation/releases/tag/v0.6.0) includes a SHA-256 checksum and upgrade notes.
 
 ## Run the preview
 
